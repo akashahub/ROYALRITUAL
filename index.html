@@ -11,10 +11,10 @@
     <style>
         /* --- DNA VISUAL: IMPÉRIO & PAIXÃO --- */
         :root {
-            --bg: #050000; /* Preto com toque imperceptível de vermelho */
+            --bg: #050000;
             --gold: #C5A059;
             --gold-grad: linear-gradient(90deg, #bf953f, #fcf6ba, #aa771c);
-            --crimson-glow: rgba(100, 0, 20, 0.3); /* Brilho de Paixão Subliminar */
+            --crimson-glow: rgba(100, 0, 20, 0.3);
             --text: #EAEAEA;
             --muted: #999;
         }
@@ -76,20 +76,62 @@
             100% { box-shadow: 0 0 0 0 rgba(197,160,89,0); } 
         }
 
-        /* --- HERO SECTION --- */
+        /* --- HERO SECTION COM VÍDEO --- */
         .hero { 
             min-height: 100vh; 
             display: flex; 
             align-items: center; 
             justify-content: center; 
             text-align: center; 
-            background: radial-gradient(circle at center, #1a0505 0%, #000000 90%); /* Fundo sutilmente avermelhado */
             position: relative;
             padding: 40px 0;
+            overflow: hidden;
         }
-        .hero::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: url('https://www.transparenttextures.com/patterns/stardust.png'); opacity: 0.08;
+
+        /* Vídeo de Fundo */
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+            object-fit: cover;
+        }
+
+        /* Overlay escuro */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.5) 0%,
+                rgba(5, 0, 0, 0.7) 50%,
+                rgba(0, 0, 0, 0.85) 100%
+            );
+            z-index: -1;
+        }
+
+        .hero-overlay::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.08;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
         }
 
         .hero-badge { 
@@ -126,7 +168,7 @@
         }
         .icon-display { font-size: 2.5rem; margin-bottom: 20px; display: block; }
 
-        /* --- YAN SECTION (Adaptada para Casais) --- */
+        /* --- YAN SECTION --- */
         .yan-section {
             padding: 140px 0;
             background: #080808;
@@ -161,7 +203,7 @@
             margin: 0 auto;
         }
         .offer-box::after {
-            content: '∞'; /* Símbolo do Infinito */
+            content: '∞';
             position: absolute;
             top: -40px; left: 50%; transform: translateX(-50%);
             font-size: 5rem; color: var(--gold);
@@ -169,29 +211,64 @@
             line-height: 0.5;
         }
 
+        /* --- RESPONSIVO --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem !important;
+            }
+            
+            .btn-royal {
+                padding: 20px 40px;
+                font-size: 1rem;
+            }
+            
+            .yan-photo {
+                width: 100%;
+                height: 400px;
+            }
+            
+            .yan-container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
     </style>
 </head>
 <body>
 
     <!-- HERO: A PROMESSA DE UNIÃO REAL -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-badge">Protocolo para Casais</div>
-            <h1 style="font-size: 3.8rem; line-height: 1.2; margin: 20px 0;">
-                Transforme seu Relacionamento em um <br>
-                <span class="gold">Império de Êxtase</span>
-            </h1>
-            <p style="font-size: 1.2rem; max-width: 700px; margin: 30px auto; color: #ccc; font-weight: 300;">
-                O ritual secreto que une Fascinação, Polaridade e Tantra para reacender o desejo brutal e conectar as almas em um nível sagrado.
-            </p>
-            
-            <a href="https://pay.hotmart.com/N102081368G" target="_blank" class="btn-royal pulse">
-                Acessar o Ritual Real
-            </a>
-            
-            <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.6;">Discreto • Online • Transformação Imediata</p>
-        </div>
-    </section>
+<section class="hero">
+    <!-- VÍDEO DE FUNDO -->
+    <video class="hero-video" autoplay muted loop playsinline>
+        <source src="https://res.cloudinary.com/dlueoyrhe/video/upload/v1765821409/6271050-hd_1920_1080_25fps_dlcrhp.mp4" type="video/mp4">
+    </video>
+    
+    <!-- OVERLAY -->
+    <div class="hero-overlay"></div>
+    
+    <!-- CONTEÚDO -->
+    <div class="container hero-content">
+        <div class="hero-badge">Protocolo para Casais</div>
+        
+        <h1 class="hero-title">
+            Transforme seu Relacionamento em um <br>
+            <span class="gold">Império de Êxtase</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+            O ritual secreto que une Fascinação, Polaridade e Tantra para reacender o desejo brutal e conectar as almas em um nível sagrado.
+        </p>
+        
+        <a href="https://pay.hotmart.com/N102081368G" target="_blank" class="btn-royal pulse">
+            Acessar o Ritual Real
+        </a>
+        
+        <p class="hero-note">Discreto • Online • Transformação Imediata</p>
+
+    </div>
+
+</section>
+
 
     <!-- A DOR: ROOMMATES OU AMANTES? -->
     <section class="section" style="background: #0a0a0a;">
@@ -218,21 +295,18 @@
             <p style="text-align: center; opacity: 0.7; margin-bottom: 50px;">O que vocês vão desbloquear juntos.</p>
 
             <div class="elements-grid">
-                <!-- Elemento 1 -->
                 <div class="element-card">
                     <span class="icon-display">👁️</span>
                     <h3 style="color: var(--gold); margin-bottom: 15px;">Fascinação Mútua</h3>
                     <p>Aprenda a técnica do "Olhar Magnético" para criar uma bolha de intimidade onde só existem vocês dois, mesmo em uma sala lotada. Recupere a admiração.</p>
                 </div>
 
-                <!-- Elemento 2 -->
                 <div class="element-card">
                     <span class="icon-display">🔥</span>
                     <h3 style="color: var(--gold); margin-bottom: 15px;">Polaridade & Desejo</h3>
                     <p>Restarure a tensão sexual. O masculino direciona, o feminino flui. Quando os polos se afastam e se reencontram, a faísca vira incêndio.</p>
                 </div>
 
-                <!-- Elemento 3 -->
                 <div class="element-card">
                     <span class="icon-display">🐍</span>
                     <h3 style="color: var(--gold); margin-bottom: 15px;">Tantra & Conexão</h3>
@@ -251,7 +325,7 @@
     <!-- O MENTOR - YAN SIMON -->
     <section class="yan-section">
         <div class="container yan-container">
-            <img src="https://i.imgur.com/RiilCud.jpeg" alt="Yan Simon" class="yan-photo">
+            <img src="https://i.imgur.com/RiilCud.jpeg" alt="Yan Simon - Mentor e especialista em relacionamentos" class="yan-photo">
 
             <div class="yan-text">
                 <div class="italic-serif" style="font-size: 1.5rem;">Seu Guia</div>
